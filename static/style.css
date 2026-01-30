@@ -1,0 +1,312 @@
+body{
+    height:100dvh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgb(198, 194, 249);
+    user-select: none;
+    overflow: hidden;
+}
+
+#wrapper{
+    transform: scale(0.8);
+    transform-origin: top left;
+    width: 125dvw;
+    height: 125dvh;
+}
+#calculator {
+    height:43.8dvw;
+    width: 20%;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 10px 10px 40px;
+    border: 1px solid black;
+    border-radius: 22px;
+
+}
+@media (max-width : 370px ) {
+    body{
+        margin: 0;
+    }
+    #calculator {
+    margin: 0;
+    height:100%;
+    width: 100%;
+    }
+}
+#upper, #lower{
+    width: 95%;
+    height: 50%;
+    display: flex;
+    flex-direction: column
+}
+
+#upper{
+    margin: 2.5% 2.5% 0 2.5% ;
+}
+#lower{
+    margin: 0 2.5% 2.5% 2.5% ;
+}
+
+#head{
+    height: 15%;
+}
+#screen{
+    padding: 1.5%;
+    height: 38%;
+    margin: 0 1% 1.5% 1.5%;
+    background-color: white;
+    box-shadow: -2px -2px 5px;
+    border: 1px solid black;
+    border-radius: 10px;
+    overflow-x:scroll;
+
+}
+#screenHead{
+    border: 0px solid black;
+    height: 10%;
+}
+
+#cursor{
+    margin-top: 1%;
+    border-left: 0px solid;
+    height: 23%;
+    font-size: xx-large;
+    position: relative;
+}
+
+#cursor::after{
+    font-size: xx-large;
+    content: '';
+    width: 2.5px;
+    height: 100%;
+    background-color: black;
+    height: 100%;
+    position: absolute;
+    animation-name: blink;
+    animation-duration: 0.5s;
+    animation-delay: 0s;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+@keyframes blink {
+    form {
+       background-color: black;
+    }
+    to {
+        background-color:transparent;
+    }
+}
+#switch {
+    margin: 5.5% 1.5% 1.5% 1.5%;
+    max-height :30%;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    column-gap: 2.5%;
+    row-gap: 5.5%;
+}
+
+#switch div:nth-child(14),
+#switch div:nth-child(3){
+    grid-column-start: 3;
+    grid-column-end: 5;
+}
+
+#switch div:nth-child(10),
+#switch div:nth-child(11),
+#switch div:nth-child(6),
+#switch div:nth-child(7){
+    visibility: hidden;
+}
+
+#up_arrow, #down_arrow{
+    height: 99%;
+    width:20%;
+    justify-self: center;
+    background-image: url(../media/up-chevron.png);
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+#down_arrow{
+    background-image: url(../media/down-chevron.png);
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: 0 5px;
+}
+#left_arrow{
+    min-height: 75%;
+    min-width:62%;
+    justify-self: left;
+    background-image: url(../media/left-chevron.png);
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: 3.5px;
+}
+
+#right_arrow{
+    height: 75%;
+    width:62%;
+    justify-self: right;
+    background-image: url(../media/right-chevron.png);
+    background-origin: 22px;
+    background-position: 5px;
+    background-size:contain;
+    background-repeat: no-repeat;
+}
+
+
+
+#function {
+    margin: 0% 1.5% 4.5% 1.5%;
+    height: 38%;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    column-gap: 10px;
+    row-gap: 20px;
+}
+#function div{
+    display: flex ;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    height: 100%;
+    width: 100%;
+    /* font-size: 100%; */
+}
+#function div:nth-child(4) sup{
+    font-size:medium;
+    position: relative;
+    top: -8px;
+}
+#function div:nth-last-of-type(-n+14):nth-last-of-type(n+1){
+    font-size: 150%;
+}
+#function div:nth-child(8){
+    font-size:100%;
+}
+#function div:nth-child(8) sup{
+    font-size:100%;
+}
+
+#digits {
+    
+    margin: 2% 1.5% 1.5% 1.5%;
+    height: 55%;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    column-gap: 15px;
+    row-gap: 20px;
+}
+
+
+
+#switch div{
+    border: 1px solid black;
+    border-radius: 10px;
+    background-color: rgba(0, 0, 0, 0.388);
+    box-shadow: 2px 2px 2px;
+}
+#switch div:nth-child(1),
+#switch div:nth-child(2),
+#switch div:nth-child(4),
+#switch div:nth-child(5){
+    display: flex ;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 110%;               /* currently changing for responsive*/
+}
+#switch div:nth-child(12){
+    display: flex ;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 160%;    
+}
+#switch div:nth-child(13),
+#switch div:nth-child(15){
+    display: flex ;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 180%;    
+}
+#switch div:nth-child(16){
+display: flex ;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 120%;
+}
+sup{
+    font-size:large;
+    position: relative;
+    top: -5px;
+}
+sub{
+    height: 20%;
+}
+
+#digits div{
+    background-color: gray;
+    border: 1px solid black;
+    border-radius: 10px;
+    box-shadow: 2px 2px 2px;
+    font-size: xx-large;
+    font-weight:bolder;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+}
+
+#digits div:active{
+    box-shadow: -1px -1px 1px;
+}
+#switch div:active{
+    box-shadow: -1px -1px 1px;
+}
+#function div:active{
+    box-shadow: -1px -1px 1px;
+}
+
+#function div{
+    background-color: rgba(0, 0, 0, 0.388);
+    border: 1px solid black;
+    border-radius: 10px;
+    box-shadow: 2px 2px 2px;
+}
+#digits div:nth-child(4),
+#digits div:nth-child(5)
+{
+    background-color: rgb(130, 174, 77);
+}
+#switch div:nth-child(3),
+#switch div:nth-child(8),
+#switch div:nth-child(9),
+#switch div:nth-child(14){
+    background-color: transparent;
+}
+#casio{
+    font-size:x-large;
+    font-weight: bolder;
+    position: relative;
+    top: 4px;
+    left: 4%;
+}
+
+
+
+
+
+
+
+#switch div:nth-child(3),
+#switch div:nth-child(8),
+#switch div:nth-child(9),
+#switch div:nth-child(14){
+    border: none;
+    box-shadow: none;
+}
+
